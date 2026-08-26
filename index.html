@@ -149,9 +149,44 @@
       font-weight: 600;
       cursor: pointer;
       overflow: hidden;
+      position: relative;
     }
 
     .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-image:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Image Gallery */
+    .image-gallery {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .gallery-thumbnail {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #d0d0d0;
+      border-radius: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .gallery-thumbnail:hover,
+    .gallery-thumbnail.active {
+      border-color: #000;
+    }
+
+    .gallery-thumbnail img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -625,17 +660,17 @@
         <!-- Product 4: Alo Accolade Quarter Zip -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Alo Accolade Quarter Zip">
+            <img id="quarterZipImg" src="images/alo-quarterzip-black-main.jpg" alt="Alo Accolade Quarter Zip">
           </div>
           <div class="product-info">
             <h3>Alo Accolade Quarter Zip</h3>
             <div class="price">$144.99</div>
             <div class="form-group">
               <label for="color4">Color</label>
-              <select id="color4">
+              <select id="color4" onchange="updateProductImage('quarterZipImg', this.value, 'quarterzip')">
                 <option>Choose color</option>
-                <option>Black</option>
-                <option>Grey</option>
+                <option value="black">Black</option>
+                <option value="grey">Grey</option>
               </select>
             </div>
             <div class="form-group">
@@ -651,24 +686,36 @@
               </select>
             </div>
             <button class="btn" onclick="order('Alo Accolade Quarter Zip', '$144.99', 'color4', 'size4')">Text Me to Order</button>
+            <div class="image-gallery">
+              <div class="gallery-thumbnail active" onclick="switchImage('quarterZipImg', 'images/alo-quarterzip-black-main.jpg')">
+                <img src="images/alo-quarterzip-black-main.jpg" alt="Black thumbnail">
+              </div>
+              <div class="gallery-thumbnail" onclick="switchImage('quarterZipImg', 'images/alo-quarterzip-black-alt.jpg')">
+                <img src="images/alo-quarterzip-black-alt.jpg" alt="Black alt thumbnail">
+              </div>
+              <div class="gallery-thumbnail" onclick="switchImage('quarterZipImg', 'images/alo-quarterzip-grey-main.jpg')">
+                <img src="images/alo-quarterzip-grey-main.jpg" alt="Grey thumbnail">
+              </div>
+              <div class="gallery-thumbnail" onclick="switchImage('quarterZipImg', 'images/alo-quarterzip-grey-alt.jpg')">
+                <img src="images/alo-quarterzip-grey-alt.jpg" alt="Grey alt thumbnail">
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Product 5: Alo Accolade Sweatpants -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Alo Accolade Sweatpants">
+            <img id="pantsImg" src="images/alo-pants-grey-main.jpg" alt="Alo Accolade Sweatpants">
           </div>
           <div class="product-info">
             <h3>Alo Accolade Sweatpants</h3>
             <div class="price">$134.99</div>
             <div class="form-group">
               <label for="color5">Color</label>
-              <select id="color5">
+              <select id="color5" onchange="updateProductImage('pantsImg', this.value, 'pants')">
                 <option>Choose color</option>
-                <option>Black</option>
-                <option>Grey</option>
-                <option>Cream</option>
+                <option value="grey">Grey</option>
               </select>
             </div>
             <div class="form-group">
@@ -684,6 +731,14 @@
               </select>
             </div>
             <button class="btn" onclick="order('Alo Accolade Sweatpants', '$134.99', 'color5', 'size5')">Text Me to Order</button>
+            <div class="image-gallery">
+              <div class="gallery-thumbnail active" onclick="switchImage('pantsImg', 'images/alo-pants-grey-main.jpg')">
+                <img src="images/alo-pants-grey-main.jpg" alt="Grey thumbnail">
+              </div>
+              <div class="gallery-thumbnail" onclick="switchImage('pantsImg', 'images/alo-pants-grey-packaged.jpg')">
+                <img src="images/alo-pants-grey-packaged.jpg" alt="Grey packaged thumbnail">
+              </div>
+            </div>
           </div>
         </div>
 
@@ -691,7 +746,7 @@
 
       <div class="payment-info">
         <h4>How to Purchase</h4>
-        <p>Select your color and size, then click "Text Me to Order." I'll send you payment options (Cash or Cash App) and we'll complete your order.</p>
+        <p>Select your color and size, then click "Text Me to Order." I'll send you payment options (Cash or Cash App) and we'll complete your order. Payment methods: cash or Cash App.</p>
       </div>
     </div>
   </section>
@@ -721,7 +776,7 @@
         <div class="faq-item">
           <h4 onclick="toggleFaq(this)">How do I place an order? <span class="faq-toggle">+</span></h4>
           <div class="faq-answer">
-            Select your color and size, then click "Text Me to Order." This will open your texting app with your order details. 
+            Select your color and size, then click "Text Me to Order." This will open your texting app with your order details pre-filled. 
             I'll respond with payment information and we'll complete your order from there.
           </div>
         </div>
@@ -768,7 +823,7 @@
       <div class="contact-content">
         <div class="contact-info">
           <p>Have questions or want to chat about TrapzBanz? Reach out directly!</p>
-          <a href="sms:?&body=Hey%20TrapzBanz%2C%20I%20have%20a%20question..." class="contact-link">Text Me</a>
+          <a href="sms:+18573769990?body=Hey%20TrapzBanz%2C%20I%20have%20a%20question..." class="contact-link">Text Me</a>
         </div>
         <p style="color: #999; font-size: 14px; margin-top: 30px;">
           Follow us on social media for new releases, drops, and behind-the-scenes content.
@@ -811,9 +866,10 @@
         "Product: " + productName + "\n" +
         "Price: " + price + "\n" +
         "Color: " + color + "\n" +
-        "Size: " + size;
+        "Size: " + size + "\n\n" +
+        "Payment methods: cash or Cash App";
 
-      window.location.href = "sms:?&body=" + encodeURIComponent(message);
+      window.location.href = "sms:+18573769990?body=" + encodeURIComponent(message);
     }
 
     function toggleFaq(element) {
@@ -822,6 +878,34 @@
 
       answer.classList.toggle("open");
       toggle.textContent = answer.classList.contains("open") ? "−" : "+";
+    }
+
+    function switchImage(imageId, imagePath) {
+      document.getElementById(imageId).src = imagePath;
+      
+      // Update active thumbnail
+      const thumbnails = event.target.closest('.image-gallery').querySelectorAll('.gallery-thumbnail');
+      thumbnails.forEach(thumb => thumb.classList.remove('active'));
+      event.target.closest('.gallery-thumbnail').classList.add('active');
+    }
+
+    function updateProductImage(imageId, color, productType) {
+      let imagePath = '';
+      if (productType === 'quarterzip') {
+        if (color === 'black') {
+          imagePath = 'images/alo-quarterzip-black-main.jpg';
+        } else if (color === 'grey') {
+          imagePath = 'images/alo-quarterzip-grey-main.jpg';
+        }
+      } else if (productType === 'pants') {
+        if (color === 'grey') {
+          imagePath = 'images/alo-pants-grey-main.jpg';
+        }
+      }
+      
+      if (imagePath) {
+        document.getElementById(imageId).src = imagePath;
+      }
     }
   </script>
 
