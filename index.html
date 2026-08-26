@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrapzBanz | Premium Streetwear</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #000;
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.6;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-logo {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #ccc;
+      text-transform: uppercase;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 60px 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    section h2 {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Shop Section */
+    .shop-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .product {
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 40px;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .product-image:hover {
+      background: linear-gradient(135deg, #d0d0d0 0%, #e0e0e0 100%);
+    }
+
+    .product-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product h3 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 30px;
+      color: #000;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      background: #fff;
+      color: #1a1a1a;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #000;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: #000;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    /* Payment Info */
+    .payment-info {
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 30px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .payment-info h4 {
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .payment-info p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* About Section */
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    /* Contact Section */
+    .contact-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-info {
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .contact-info p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 30px;
+      background: #000;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: background 0.3s;
+    }
+
+    .contact-link:hover {
+      background: #333;
+    }
+
+    /* FAQ Section */
+    .faq-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      margin-bottom: 30px;
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .faq-item h4 {
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item h4:hover {
+      opacity: 0.7;
+    }
+
+    .faq-toggle {
+      font-size: 20px;
+    }
+
+    .faq-answer {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
+      display: none;
+    }
+
+    .faq-answer.open {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: white;
+      padding: 50px 20px 30px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .social-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: opacity 0.3s;
+    }
+
+    .social-links a:hover {
+      opacity: 0.7;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 30px;
+      color: #999;
+      font-size: 12px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0;
+        font-size: 12px;
+      }
+
+      .hero-logo {
+        font-size: 48px;
+        letter-spacing: 3px;
+      }
+
+      .hero-tagline {
+        font-size: 18px;
+        letter-spacing: 1px;
+      }
+
+      section h2 {
+        font-size: 28px;
+        letter-spacing: 1px;
+      }
+
+      .product {
+        padding: 25px;
+      }
+
+      .product-image {
+        height: 300px;
+        font-size: 14px;
+      }
+
+      .product h3 {
+        font-size: 20px;
+      }
+
+      .price {
+        font-size: 24px;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      section {
+        padding: 40px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-logo {
+        font-size: 36px;
+        letter-spacing: 2px;
+      }
+
+      .hero-tagline {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+      }
+
+      .logo {
+        font-size: 18px;
+        letter-spacing: 2px;
+      }
+
+      section h2 {
+        font-size: 22px;
+      }
+
+      .product h3 {
+        font-size: 18px;
+      }
+
+      .price {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="logo">TRAPZBANZ</div>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-logo">TRAPZBANZ</div>
+      <div class="hero-tagline">Streetwear Made Simple</div>
+      <div class="hero-cta">Premium quality. Direct to you.</div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop">
+    <div class="container">
+      <h2>Shop</h2>
+      <div class="shop-content">
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="TrapzBanz Hoodie">
+          </div>
+          <h3>TrapzBanz Hoodie</h3>
+          <div class="price">$50.00</div>
+
+          <div class="form-group">
+            <label for="size">Select Size</label>
+            <select id="size">
+              <option>Choose a size</option>
+              <option>XS</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>2XL</option>
+              <option>3XL</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes (Optional)</label>
+            <textarea id="notes" placeholder="Color preference, fit feedback, etc..."></textarea>
+          </div>
+
+          <button class="btn" onclick="order()">Text Me to Order</button>
+
+          <div class="payment-info">
+            <h4>How to Purchase</h4>
+            <p>Click the button above to text me directly. I'll send you payment options (Cash or Cash App) and we'll complete your order.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>About</h2>
+      <div class="about-content">
+        <p>
+          TrapzBanz is dedicated to creating premium streetwear that embodies style, quality, and authenticity. 
+          Every piece is carefully designed and crafted for those who demand excellence in their wardrobe.
+        </p>
+        <p>
+          We believe in direct connection with our community. When you order from TrapzBanz, you're not just 
+          getting clothing—you're joining a movement built on integrity and style.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <h2>FAQ</h2>
+      <div class="faq-content">
+        <div class="faq-item">
+          <h4 onclick="toggleFaq(this)">How do I place an order? <span class="faq-toggle">+</span></h4>
+          <div class="faq-answer">
+            Select your size, add any notes, and click "Text Me to Order." This will open your texting app with your order details. 
+            I'll respond with payment information and we'll complete your order from there.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 onclick="toggleFaq(this)">What payment methods do you accept? <span class="faq-toggle">+</span></h4>
+          <div class="faq-answer">
+            I accept Cash and Cash App payments. Once you text your order, I'll send you the details for whichever method 
+            works best for you. Both options are secure and straightforward.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 onclick="toggleFaq(this)">How long does shipping take? <span class="faq-toggle">+</span></h4>
+          <div class="faq-answer">
+            Shipping times depend on your location and the availability of items. I'll provide an exact timeline once your 
+            order is confirmed. Local pickups may be available—just ask when you text!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 onclick="toggleFaq(this)">Do you have a return policy? <span class="faq-toggle">+</span></h4>
+          <div class="faq-answer">
+            Yes! We stand behind our products. If there's an issue with quality or fit, reach out and we'll make it right. 
+            Just contact me within 14 days of receiving your order.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h4 onclick="toggleFaq(this)">Can I customize my order? <span class="faq-toggle">+</span></h4>
+          <div class="faq-answer">
+            Absolutely! Use the Notes section to let me know about any customization requests, color preferences, or special requests. 
+            I'll work with you to make your order perfect.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <p>Have questions or want to chat about TrapzBanz? Reach out directly!</p>
+          <a href="sms:?&body=Hey%20TrapzBanz%2C%20I%20have%20a%20question..." class="contact-link">Text Me</a>
+        </div>
+        <p style="color: #999; font-size: 14px; margin-top: 30px;">
+          Follow us on social media for new releases, drops, and behind-the-scenes content.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://tiktok.com" target="_blank">TikTok</a>
+        <a href="https://snapchat.com" target="_blank">Snapchat</a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TrapzBanz. All rights reserved. | Streetwear Made Simple.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function order() {
+      const size = document.getElementById("size").value;
+      const notes = document.getElementById("notes").value;
+
+      if (size === "Choose a size") {
+        alert("Please select a size before ordering.");
+        return;
+      }
+
+      const message =
+        "TrapzBanz Order\n" +
+        "Size: " + size + "\n" +
+        "Notes: " + (notes || "None");
+
+      window.location.href = "sms:?&body=" + encodeURIComponent(message);
+    }
+
+    function toggleFaq(element) {
+      const answer = element.nextElementSibling;
+      const toggle = element.querySelector(".faq-toggle");
+
+      answer.classList.toggle("open");
+      toggle.textContent = answer.classList.contains("open") ? "−" : "+";
+    }
+  </script>
+
+</body>
+</html>
