@@ -116,84 +116,89 @@
       text-transform: uppercase;
     }
 
-    /* Shop Section */
-    .shop-content {
-      max-width: 600px;
-      margin: 0 auto;
+    /* Shop Section - Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
     }
 
     .product {
       background: #f8f8f8;
       border: 1px solid #e0e0e0;
       border-radius: 8px;
-      padding: 40px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
 
     .product-image {
       width: 100%;
-      height: 400px;
+      height: 320px;
       background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
-      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #999;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 600;
-      margin-bottom: 30px;
       cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .product-image:hover {
-      background: linear-gradient(135deg, #d0d0d0 0%, #e0e0e0 100%);
+      overflow: hidden;
     }
 
     .product-image img {
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 8px;
+    }
+
+    .product-info {
+      padding: 25px;
     }
 
     .product h3 {
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 900;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
     }
 
     .price {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 900;
-      margin-bottom: 30px;
       color: #000;
+      margin-bottom: 20px;
     }
 
     .form-group {
-      margin-bottom: 20px;
+      margin-bottom: 15px;
     }
 
     label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #1a1a1a;
     }
 
     select,
     textarea {
       width: 100%;
-      padding: 14px;
+      padding: 12px;
       background: #fff;
       color: #1a1a1a;
       border: 1px solid #d0d0d0;
       border-radius: 4px;
-      font-size: 14px;
+      font-size: 13px;
       font-family: Arial, sans-serif;
       transition: border-color 0.3s;
     }
@@ -206,24 +211,24 @@
 
     textarea {
       resize: vertical;
-      min-height: 100px;
+      min-height: 80px;
     }
 
     /* Button */
     .btn {
       width: 100%;
-      padding: 16px;
+      padding: 14px;
       background: #000;
       color: white;
       border: none;
       border-radius: 4px;
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 2px;
       cursor: pointer;
       transition: background 0.3s;
-      margin-top: 20px;
+      margin-top: 15px;
     }
 
     .btn:hover {
@@ -235,22 +240,22 @@
       background: #f8f8f8;
       border: 1px solid #e0e0e0;
       border-radius: 8px;
-      padding: 30px;
-      margin-top: 40px;
+      padding: 25px;
+      margin-top: 30px;
       text-align: center;
     }
 
     .payment-info h4 {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
     }
 
     .payment-info p {
       color: #666;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.8;
     }
 
@@ -427,21 +432,21 @@
         letter-spacing: 1px;
       }
 
-      .product {
-        padding: 25px;
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
       }
 
       .product-image {
-        height: 300px;
-        font-size: 14px;
+        height: 240px;
       }
 
       .product h3 {
-        font-size: 20px;
+        font-size: 16px;
       }
 
       .price {
-        font-size: 24px;
+        font-size: 20px;
       }
 
       .hero {
@@ -473,12 +478,16 @@
         font-size: 22px;
       }
 
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
       .product h3 {
-        font-size: 18px;
+        font-size: 14px;
       }
 
       .price {
-        font-size: 20px;
+        font-size: 18px;
       }
     }
   </style>
@@ -512,40 +521,213 @@
   <section id="shop">
     <div class="container">
       <h2>Shop</h2>
-      <div class="shop-content">
+      <div class="products-grid">
+
+        <!-- Product 1 -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="TrapzBanz Hoodie">
+            <img src="" alt="Blue Hoodie">
           </div>
-          <h3>TrapzBanz Hoodie</h3>
-          <div class="price">$50.00</div>
-
-          <div class="form-group">
-            <label for="size">Select Size</label>
-            <select id="size">
-              <option>Choose a size</option>
-              <option>XS</option>
-              <option>S</option>
-              <option>M</option>
-              <option>L</option>
-              <option>XL</option>
-              <option>2XL</option>
-              <option>3XL</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="notes">Additional Notes (Optional)</label>
-            <textarea id="notes" placeholder="Color preference, fit feedback, etc..."></textarea>
-          </div>
-
-          <button class="btn" onclick="order()">Text Me to Order</button>
-
-          <div class="payment-info">
-            <h4>How to Purchase</h4>
-            <p>Click the button above to text me directly. I'll send you payment options (Cash or Cash App) and we'll complete your order.</p>
+          <div class="product-info">
+            <h3>Blue Hoodie</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size1">Size</label>
+              <select id="size1">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Blue Hoodie', '$120.00', 'size1')">Text Me to Order</button>
           </div>
         </div>
+
+        <!-- Product 2 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Grey Tech Jacket">
+          </div>
+          <div class="product-info">
+            <h3>Grey Tech Jacket</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size2">Size</label>
+              <select id="size2">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Grey Tech Jacket', '$120.00', 'size2')">Text Me to Order</button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Essentials Black Hoodie">
+          </div>
+          <div class="product-info">
+            <h3>Essentials Black Hoodie</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size3">Size</label>
+              <select id="size3">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Essentials Black Hoodie', '$120.00', 'size3')">Text Me to Order</button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Black Striped Pants">
+          </div>
+          <div class="product-info">
+            <h3>Black Striped Pants</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size4">Size</label>
+              <select id="size4">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Black Striped Pants', '$120.00', 'size4')">Text Me to Order</button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Black Half-Zip Jacket">
+          </div>
+          <div class="product-info">
+            <h3>Black Half-Zip Jacket</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size5">Size</label>
+              <select id="size5">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Black Half-Zip Jacket', '$120.00', 'size5')">Text Me to Order</button>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Black Joggers">
+          </div>
+          <div class="product-info">
+            <h3>Black Joggers</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size6">Size</label>
+              <select id="size6">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Black Joggers', '$120.00', 'size6')">Text Me to Order</button>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Grey Crewneck">
+          </div>
+          <div class="product-info">
+            <h3>Grey Crewneck</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size7">Size</label>
+              <select id="size7">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Grey Crewneck', '$120.00', 'size7')">Text Me to Order</button>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product">
+          <div class="product-image">
+            <img src="" alt="Grey Sweatpants">
+          </div>
+          <div class="product-info">
+            <h3>Grey Sweatpants</h3>
+            <div class="price">$120.00</div>
+            <div class="form-group">
+              <label for="size8">Size</label>
+              <select id="size8">
+                <option>Choose size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+              </select>
+            </div>
+            <button class="btn" onclick="order('Grey Sweatpants', '$120.00', 'size8')">Text Me to Order</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="payment-info">
+        <h4>How to Purchase</h4>
+        <p>Select your size and click "Text Me to Order." I'll send you payment options (Cash or Cash App) and we'll complete your order.</p>
       </div>
     </div>
   </section>
@@ -575,7 +757,7 @@
         <div class="faq-item">
           <h4 onclick="toggleFaq(this)">How do I place an order? <span class="faq-toggle">+</span></h4>
           <div class="faq-answer">
-            Select your size, add any notes, and click "Text Me to Order." This will open your texting app with your order details. 
+            Select your size, and click "Text Me to Order." This will open your texting app with your order details. 
             I'll respond with payment information and we'll complete your order from there.
           </div>
         </div>
@@ -607,7 +789,7 @@
         <div class="faq-item">
           <h4 onclick="toggleFaq(this)">Can I customize my order? <span class="faq-toggle">+</span></h4>
           <div class="faq-answer">
-            Absolutely! Use the Notes section to let me know about any customization requests, color preferences, or special requests. 
+            Absolutely! Text me with any customization requests, color preferences, or special requests. 
             I'll work with you to make your order perfect.
           </div>
         </div>
@@ -646,19 +828,19 @@
   </footer>
 
   <script>
-    function order() {
-      const size = document.getElementById("size").value;
-      const notes = document.getElementById("notes").value;
+    function order(productName, price, sizeId) {
+      const size = document.getElementById(sizeId).value;
 
-      if (size === "Choose a size") {
+      if (size === "Choose size") {
         alert("Please select a size before ordering.");
         return;
       }
 
       const message =
         "TrapzBanz Order\n" +
-        "Size: " + size + "\n" +
-        "Notes: " + (notes || "None");
+        "Product: " + productName + "\n" +
+        "Price: " + price + "\n" +
+        "Size: " + size;
 
       window.location.href = "sms:?&body=" + encodeURIComponent(message);
     }
