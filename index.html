@@ -170,7 +170,7 @@
     }
 
     .price {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       color: #000;
       margin-bottom: 20px;
@@ -446,7 +446,7 @@
       }
 
       .price {
-        font-size: 20px;
+        font-size: 22px;
       }
 
       .hero {
@@ -487,7 +487,7 @@
       }
 
       .price {
-        font-size: 18px;
+        font-size: 20px;
       }
     }
   </style>
@@ -523,14 +523,22 @@
       <h2>Shop</h2>
       <div class="products-grid">
 
-        <!-- Product 1 -->
+        <!-- Product 1: Nike Tech Fleece Hoodie -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Blue Hoodie">
+            <img src="" alt="Nike Tech Fleece Hoodie">
           </div>
           <div class="product-info">
-            <h3>Blue Hoodie</h3>
-            <div class="price">$120.00</div>
+            <h3>Nike Tech Fleece Hoodie</h3>
+            <div class="price">$134.99</div>
+            <div class="form-group">
+              <label for="color1">Color</label>
+              <select id="color1">
+                <option>Choose color</option>
+                <option>Grey</option>
+                <option>Black</option>
+              </select>
+            </div>
             <div class="form-group">
               <label for="size1">Size</label>
               <select id="size1">
@@ -541,21 +549,30 @@
                 <option>L</option>
                 <option>XL</option>
                 <option>2XL</option>
-                <option>3XL</option>
               </select>
             </div>
-            <button class="btn" onclick="order('Blue Hoodie', '$120.00', 'size1')">Text Me to Order</button>
+            <button class="btn" onclick="order('Nike Tech Fleece Hoodie', '$134.99', 'color1', 'size1')">Text Me to Order</button>
           </div>
         </div>
 
-        <!-- Product 2 -->
+        <!-- Product 2: Sp5der Hoodie -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Grey Tech Jacket">
+            <img src="" alt="Sp5der Hoodie">
           </div>
           <div class="product-info">
-            <h3>Grey Tech Jacket</h3>
-            <div class="price">$120.00</div>
+            <h3>Sp5der Hoodie</h3>
+            <div class="price">$239.99</div>
+            <div class="form-group">
+              <label for="color2">Color</label>
+              <select id="color2">
+                <option>Choose color</option>
+                <option>Red</option>
+                <option>Black</option>
+                <option>White</option>
+                <option>Grey</option>
+              </select>
+            </div>
             <div class="form-group">
               <label for="size2">Size</label>
               <select id="size2">
@@ -566,21 +583,29 @@
                 <option>L</option>
                 <option>XL</option>
                 <option>2XL</option>
-                <option>3XL</option>
               </select>
             </div>
-            <button class="btn" onclick="order('Grey Tech Jacket', '$120.00', 'size2')">Text Me to Order</button>
+            <button class="btn" onclick="order('Sp5der Hoodie', '$239.99', 'color2', 'size2')">Text Me to Order</button>
           </div>
         </div>
 
-        <!-- Product 3 -->
+        <!-- Product 3: Essentials Hoodie -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Essentials Black Hoodie">
+            <img src="" alt="Essentials Hoodie">
           </div>
           <div class="product-info">
-            <h3>Essentials Black Hoodie</h3>
-            <div class="price">$120.00</div>
+            <h3>Essentials Hoodie</h3>
+            <div class="price">$139.99</div>
+            <div class="form-group">
+              <label for="color3">Color</label>
+              <select id="color3">
+                <option>Choose color</option>
+                <option>Black</option>
+                <option>Cream</option>
+                <option>Brown</option>
+              </select>
+            </div>
             <div class="form-group">
               <label for="size3">Size</label>
               <select id="size3">
@@ -591,21 +616,28 @@
                 <option>L</option>
                 <option>XL</option>
                 <option>2XL</option>
-                <option>3XL</option>
               </select>
             </div>
-            <button class="btn" onclick="order('Essentials Black Hoodie', '$120.00', 'size3')">Text Me to Order</button>
+            <button class="btn" onclick="order('Essentials Hoodie', '$139.99', 'color3', 'size3')">Text Me to Order</button>
           </div>
         </div>
 
-        <!-- Product 4 -->
+        <!-- Product 4: Alo Accolade Quarter Zip -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Black Striped Pants">
+            <img src="" alt="Alo Accolade Quarter Zip">
           </div>
           <div class="product-info">
-            <h3>Black Striped Pants</h3>
-            <div class="price">$120.00</div>
+            <h3>Alo Accolade Quarter Zip</h3>
+            <div class="price">$144.99</div>
+            <div class="form-group">
+              <label for="color4">Color</label>
+              <select id="color4">
+                <option>Choose color</option>
+                <option>Black</option>
+                <option>Grey</option>
+              </select>
+            </div>
             <div class="form-group">
               <label for="size4">Size</label>
               <select id="size4">
@@ -616,21 +648,29 @@
                 <option>L</option>
                 <option>XL</option>
                 <option>2XL</option>
-                <option>3XL</option>
               </select>
             </div>
-            <button class="btn" onclick="order('Black Striped Pants', '$120.00', 'size4')">Text Me to Order</button>
+            <button class="btn" onclick="order('Alo Accolade Quarter Zip', '$144.99', 'color4', 'size4')">Text Me to Order</button>
           </div>
         </div>
 
-        <!-- Product 5 -->
+        <!-- Product 5: Alo Accolade Sweatpants -->
         <div class="product">
           <div class="product-image">
-            <img src="" alt="Black Half-Zip Jacket">
+            <img src="" alt="Alo Accolade Sweatpants">
           </div>
           <div class="product-info">
-            <h3>Black Half-Zip Jacket</h3>
-            <div class="price">$120.00</div>
+            <h3>Alo Accolade Sweatpants</h3>
+            <div class="price">$134.99</div>
+            <div class="form-group">
+              <label for="color5">Color</label>
+              <select id="color5">
+                <option>Choose color</option>
+                <option>Black</option>
+                <option>Grey</option>
+                <option>Cream</option>
+              </select>
+            </div>
             <div class="form-group">
               <label for="size5">Size</label>
               <select id="size5">
@@ -641,85 +681,9 @@
                 <option>L</option>
                 <option>XL</option>
                 <option>2XL</option>
-                <option>3XL</option>
               </select>
             </div>
-            <button class="btn" onclick="order('Black Half-Zip Jacket', '$120.00', 'size5')">Text Me to Order</button>
-          </div>
-        </div>
-
-        <!-- Product 6 -->
-        <div class="product">
-          <div class="product-image">
-            <img src="" alt="Black Joggers">
-          </div>
-          <div class="product-info">
-            <h3>Black Joggers</h3>
-            <div class="price">$120.00</div>
-            <div class="form-group">
-              <label for="size6">Size</label>
-              <select id="size6">
-                <option>Choose size</option>
-                <option>XS</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
-                <option>2XL</option>
-                <option>3XL</option>
-              </select>
-            </div>
-            <button class="btn" onclick="order('Black Joggers', '$120.00', 'size6')">Text Me to Order</button>
-          </div>
-        </div>
-
-        <!-- Product 7 -->
-        <div class="product">
-          <div class="product-image">
-            <img src="" alt="Grey Crewneck">
-          </div>
-          <div class="product-info">
-            <h3>Grey Crewneck</h3>
-            <div class="price">$120.00</div>
-            <div class="form-group">
-              <label for="size7">Size</label>
-              <select id="size7">
-                <option>Choose size</option>
-                <option>XS</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
-                <option>2XL</option>
-                <option>3XL</option>
-              </select>
-            </div>
-            <button class="btn" onclick="order('Grey Crewneck', '$120.00', 'size7')">Text Me to Order</button>
-          </div>
-        </div>
-
-        <!-- Product 8 -->
-        <div class="product">
-          <div class="product-image">
-            <img src="" alt="Grey Sweatpants">
-          </div>
-          <div class="product-info">
-            <h3>Grey Sweatpants</h3>
-            <div class="price">$120.00</div>
-            <div class="form-group">
-              <label for="size8">Size</label>
-              <select id="size8">
-                <option>Choose size</option>
-                <option>XS</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
-                <option>2XL</option>
-                <option>3XL</option>
-              </select>
-            </div>
-            <button class="btn" onclick="order('Grey Sweatpants', '$120.00', 'size8')">Text Me to Order</button>
+            <button class="btn" onclick="order('Alo Accolade Sweatpants', '$134.99', 'color5', 'size5')">Text Me to Order</button>
           </div>
         </div>
 
@@ -727,7 +691,7 @@
 
       <div class="payment-info">
         <h4>How to Purchase</h4>
-        <p>Select your size and click "Text Me to Order." I'll send you payment options (Cash or Cash App) and we'll complete your order.</p>
+        <p>Select your color and size, then click "Text Me to Order." I'll send you payment options (Cash or Cash App) and we'll complete your order.</p>
       </div>
     </div>
   </section>
@@ -739,7 +703,7 @@
       <div class="about-content">
         <p>
           TrapzBanz is dedicated to creating premium streetwear that embodies style, quality, and authenticity. 
-          Every piece is carefully designed and crafted for those who demand excellence in their wardrobe.
+          Every piece is carefully selected and curated for those who demand excellence in their wardrobe.
         </p>
         <p>
           We believe in direct connection with our community. When you order from TrapzBanz, you're not just 
@@ -757,7 +721,7 @@
         <div class="faq-item">
           <h4 onclick="toggleFaq(this)">How do I place an order? <span class="faq-toggle">+</span></h4>
           <div class="faq-answer">
-            Select your size, and click "Text Me to Order." This will open your texting app with your order details. 
+            Select your color and size, then click "Text Me to Order." This will open your texting app with your order details. 
             I'll respond with payment information and we'll complete your order from there.
           </div>
         </div>
@@ -828,8 +792,14 @@
   </footer>
 
   <script>
-    function order(productName, price, sizeId) {
+    function order(productName, price, colorId, sizeId) {
+      const color = document.getElementById(colorId).value;
       const size = document.getElementById(sizeId).value;
+
+      if (color === "Choose color") {
+        alert("Please select a color before ordering.");
+        return;
+      }
 
       if (size === "Choose size") {
         alert("Please select a size before ordering.");
@@ -840,6 +810,7 @@
         "TrapzBanz Order\n" +
         "Product: " + productName + "\n" +
         "Price: " + price + "\n" +
+        "Color: " + color + "\n" +
         "Size: " + size;
 
       window.location.href = "sms:?&body=" + encodeURIComponent(message);
